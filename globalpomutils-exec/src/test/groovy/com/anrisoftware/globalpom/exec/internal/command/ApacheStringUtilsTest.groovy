@@ -1,5 +1,5 @@
 /*
- * Copyright 2014-2025 Erwin Müller <erwin.mueller@anrisoftware.com>
+ * Copyright 2014-2026 Erwin Müller <erwin.mueller@anrisoftware.com>
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,6 +17,8 @@ package com.anrisoftware.globalpom.exec.internal.command
 
 import org.apache.commons.exec.util.StringUtils
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 
 /**
  * @see StringUtils
@@ -26,23 +28,29 @@ import org.junit.jupiter.api.Test
  */
 class ApacheStringUtilsTest {
 
+    @ParameterizedTest
+    @CsvSource(
+    [
+        "'',''",
+        "aaa,aaa",
+        "\"aaa\",aaa",
+        "aaa bbb,\"aaa bbb\"",
+        "\"aaa bbb\",\"aaa bbb\"",
+        "'aaa',aaa",
+        "'aaa bbb',\"aaa bbb\"",
+        "'aaa' bbb,\"'aaa' bbb\"",
+        "aaa' bbb,\"aaa' bbb\"",
+    ])
+    void quote_argument(String a, String quoted) {
+        def res = StringUtils.quoteArgument a
+        assert res == quoted
+    }
+
     @Test
-    void "quote argument"() {
-        def inputs = [
-            [argument: "", quoted: ""],
-            [argument: "aaa", quoted: "aaa"],
-            [argument: "\"aaa\"", quoted: "aaa"],
-            [argument: "aaa bbb", quoted: "\"aaa bbb\""],
-            [argument: "\"aaa bbb\"", quoted: "\"aaa bbb\""],
-            [argument: "'aaa'", quoted: "aaa"],
-            [argument: "'aaa bbb'", quoted: "\"aaa bbb\""],
-            [argument: "'aaa' bbb", quoted: "\"aaa' bbb\""],
-            [argument: "aaa' bbb", quoted: "\"aaa' bbb\""],
-            [argument: "aaa\" bbb", quoted: "'aaa\" bbb'"],
-        ]
-        inputs.each {
-            def res = StringUtils.quoteArgument it.argument
-            assert res == it.quoted
-        }
+    void special_quote_argument() {
+        String a = "aaa\" bbb"
+        String quoted = "'aaa\" bbb'"
+        def res = StringUtils.quoteArgument a
+        assert res == quoted
     }
 }

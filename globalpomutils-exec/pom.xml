@@ -1,6 +1,6 @@
 <!--
 
-    Copyright 2014-2025 Erwin Müller <erwin.mueller@anrisoftware.com>
+    Copyright 2014-2026 Erwin Müller <erwin.mueller@anrisoftware.com>
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@
     <parent>
         <groupId>com.anrisoftware.globalpom</groupId>
         <artifactId>globalpomutils</artifactId>
-        <version>4.8.1</version>
+        <version>4.8.2-SNAPSHOT</version>
     </parent>
 
     <artifactId>globalpomutils-exec</artifactId>
@@ -68,7 +68,7 @@
             <dependency>
                 <groupId>com.anrisoftware.globalpom</groupId>
                 <artifactId>globalpomutils-threads</artifactId>
-                <version>4.8.1</version>
+                <version>4.8.2-SNAPSHOT</version>
                 </dependency>
         </dependencies>
     </dependencyManagement>
@@ -80,6 +80,11 @@
             <artifactId>globalpom-groovytestutils</artifactId>
             <scope>test</scope>
         </dependency>
+		<dependency>
+		    <groupId>org.junit.jupiter</groupId>
+		    <artifactId>junit-jupiter-params</artifactId>
+		    <scope>test</scope>
+		</dependency>
         <dependency>
             <groupId>com.anrisoftware.resources</groupId>
             <artifactId>resources-st</artifactId>
